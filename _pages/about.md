@@ -21,6 +21,8 @@ I have joined as a tenure-track assistant professor at UNC Charlotte! I am activ
 
 Recent Updates
 =====
+* **Dec 2026** Paper <span style="color:green">accepted</span> at the SIAM Conference on Applied and Computational Discrete Algorithms (ACDA 2027)!
+* **Dec 2026** Agreed to serve as a Program Committee member at ICPP 2027 and SC 2027.
 * **Oct 2026** Serving as Program Committee member in IPDPS 2027.
 * **Sept 2026** Four papers are <span style="color:green">accepted</span> at IEEE HPEC 2026!
 * **Aug 2026** <span style="color:red">Joined UNC Charlotte as a tenure-track assistant professor!</span>
