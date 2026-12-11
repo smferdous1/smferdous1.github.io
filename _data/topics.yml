@@ -21,6 +21,7 @@
 - name: Models
   tags:
     - streaming
+    - poly-streaming
     - shared-memory
     - distributed-memory
     - GPU

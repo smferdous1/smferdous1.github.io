@@ -28,7 +28,7 @@
 <div class="pub-filter" role="toolbar" aria-label="Filter publications by topic">
   <div class="pub-filter__row">
     <span class="pub-filter__label">Topics</span>
-    <span class="pub-filter__chips"><button type="button" class="pub-chip is-active" data-tag="" aria-pressed="true">All <span class="pub-chip__n">{{ shown.size }}</span></button></span>
+    <span class="pub-filter__chips"><button type="button" class="pub-chip is-active" data-tag="" aria-pressed="true">All <span class="pub-chip__n">{{ shown.size }}</span></button> <span class="pub-filter__hint">select one or more topics to narrow the list</span></span>
   </div>
   {%- assign row_count = site.data.topics.size | plus: 1 -%}
   {%- for r in (1..row_count) -%}
@@ -121,20 +121,28 @@
 (function () {
   var wrap = document.currentScript.parentNode;
   var chips = wrap.querySelectorAll('.pub-chip[data-tag]');
+  var items = wrap.querySelectorAll('.pub-item');
+  var years = wrap.querySelectorAll('.pub-year');
+  var empty = wrap.querySelector('.pub-empty');
+  var box = wrap.querySelector('.lab-pubs');
+  var selected = [];
   function expand(row) {
     var rare = row.querySelectorAll('.pub-chip--rare');
     for (var i = 0; i < rare.length; i++) rare[i].hidden = false;
     var more = row.querySelector('.pub-chip--more');
     if (more) more.hidden = true;
   }
-  var items = wrap.querySelectorAll('.pub-item');
-  var years = wrap.querySelectorAll('.pub-year');
-  var empty = wrap.querySelector('.pub-empty');
-  var box = wrap.querySelector('.lab-pubs');
-  function apply(tag) {
+  function matches(item) {
+    var tags = item.getAttribute('data-tags');
+    for (var i = 0; i < selected.length; i++) {
+      if (tags.indexOf('|' + selected[i] + '|') === -1) return false;
+    }
+    return true;
+  }
+  function apply() {
     var shown = 0;
     for (var i = 0; i < items.length; i++) {
-      var on = !tag || items[i].getAttribute('data-tags').indexOf('|' + tag + '|') !== -1;
+      var on = matches(items[i]);
       items[i].hidden = !on;
       if (on) shown++;
     }
@@ -143,7 +151,8 @@
       years[j].hidden = !list.querySelector('.pub-item:not([hidden])');
     }
     for (var k = 0; k < chips.length; k++) {
-      var active = chips[k].getAttribute('data-tag') === (tag || '');
+      var tag = chips[k].getAttribute('data-tag');
+      var active = tag === '' ? selected.length === 0 : selected.indexOf(tag) !== -1;
       chips[k].classList.toggle('is-active', active);
       chips[k].setAttribute('aria-pressed', active ? 'true' : 'false');
       if (active && chips[k].hidden) expand(chips[k].parentNode);
@@ -151,17 +160,25 @@
     empty.hidden = shown > 0;
     box.scrollTop = 0;
   }
+  function toggle(tag) {
+    var i = selected.indexOf(tag);
+    if (i === -1) selected.push(tag); else selected.splice(i, 1);
+    apply();
+  }
   wrap.addEventListener('click', function (e) {
     var t = e.target.closest('.pub-chip, .tag-badge');
     if (!t) return;
     if (t.classList.contains('pub-chip--more')) { expand(t.parentNode); return; }
     var tag = t.getAttribute('data-tag') || '';
-    var current = wrap.querySelector('.pub-chip.is-active').getAttribute('data-tag');
-    if (t.classList.contains('tag-badge') && tag === current) tag = '';
-    apply(tag);
+    if (tag === '') { selected = []; apply(); return; }
+    toggle(tag);
   });
   var m = location.hash.match(/topic=([^&]+)/);
-  if (m) apply(decodeURIComponent(m[1]).toLowerCase());
+  if (m) {
+    var parts = decodeURIComponent(m[1]).toLowerCase().split(',');
+    for (var i = 0; i < parts.length; i++) if (parts[i]) selected.push(parts[i]);
+    apply();
+  }
 })();
 </script>
 </div>
