@@ -2,9 +2,7 @@
 layout: archive
 title: "Contact Me"
 permalink: /contact/
-author_profile: true
+redirect_to: /#contact
 redirect_from:
   - /contact-me
 ---
-
-

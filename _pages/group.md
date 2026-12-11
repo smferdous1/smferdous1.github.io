@@ -5,6 +5,18 @@ title_html: "<span class=\"lab-title\"><span class=\"lab-k\">AlgoHPC</span> at C
 permalink: /algohpc/
 author_profile: false
 classes: wide
+sidebar:
+  - image: algohpc-diagram.svg
+    image_alt: "Diagram: theory, practice, and applications inform one another in AlgoHPC"
+  - title: "On this page"
+    text: |
+      - [Lab news](#lab-news)
+      - [Research](#research)
+      - [Publications](#publications)
+      - [Software](#software)
+      - [Awards and honors](#awards-and-honors)
+      - [People](#people)
+      - [Join the lab](#join-the-lab)
 redirect_from:
   - /group/
   - /lab/
@@ -173,3 +185,5 @@ is helpful, but curiosity and persistence matter more.
 - **Current UNC Charlotte students (MS/undergraduate):** email to ask about independent study, thesis,
   or research assistant positions. Please include your transcript and any relevant coursework or projects.
 - **Visitors and collaborators:** we are always happy to talk about joint work in algorithms, HPC, and quantum computing.
+
+Contact details and office location are listed on the [home page]({{ base_path }}/#contact).

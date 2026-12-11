@@ -327,3 +327,11 @@ table {
   color: #005035;
   text-decoration: none;
 }
+
+/* ---------- Lab page sidebar: diagram + on-this-page links ---------- */
+.sidebar img[src$="algohpc-diagram.svg"] { max-width: 220px; margin: .25rem 0 .75rem; }
+.sidebar h3 { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: #6b7075; margin-top: .5rem; }
+.sidebar ul { list-style: none; margin: .25rem 0 0; padding: 0; }
+.sidebar ul li { margin: 0; line-height: 1.6; font-size: .8rem; }
+.sidebar ul li a { color: #333; text-decoration: none; border-bottom: 1px solid #d5d8db; }
+.sidebar ul li a:hover { color: #005035; border-color: #005035; }

@@ -22,3 +22,12 @@ I have joined as a tenure-track assistant professor at UNC Charlotte! I am activ
 Recent news from the lab is posted on the [AlgoHPC lab page]({{ site.baseurl }}/algohpc/#lab-news).
 
 My updated CV is available [here (PDF)]({{ site.baseurl }}/files/pdf/CV-Ferdous.pdf).
+
+## Contact
+
+S M Ferdous<br>
+Office: 210E, Woodward Hall<br>
+Department of Computer Science, College of Computing and Informatics<br>
+University of North Carolina at Charlotte<br>
+9201 University City Blvd, Charlotte, NC 28223<br>
+Email: <a href="mailto:sferdou1@charlotte.edu">sferdou1@charlotte.edu</a>
