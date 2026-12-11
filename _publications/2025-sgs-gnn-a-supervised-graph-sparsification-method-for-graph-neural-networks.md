@@ -7,4 +7,5 @@ venue: "32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (<stro
 link: "https://doi.org/10.1145/3770855.3818110"
 arxiv: "https://arxiv.org/abs/2502.10208"
 icore: A*
+tags: ["GNN", "graph sparsification", "graph-based learning"]
 ---

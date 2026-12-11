@@ -1,6 +1,7 @@
 ---
 title: "Solving the minimum common string partition problem with the help of ants"
 collection: publications
+key: "MCS17"
 date: 2017-02-24
 authors: "S M Ferdous and Sohel Rahman"
 venue: "Mathematics in Computer Science 11.2 (2017): 233-249."

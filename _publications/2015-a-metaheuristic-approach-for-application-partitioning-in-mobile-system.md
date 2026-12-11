@@ -1,6 +1,7 @@
 ---
 title: "A metaheuristic approach for application partitioning in Mobile System"
 collection: publications
+key: "NSysS15"
 date: 2015-02-19
 authors: "S M Ferdous and  M Sohel Rahman"
 venue: "International Conference on Networking Systems and Security (NSysS)"

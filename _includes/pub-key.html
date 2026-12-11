@@ -1,0 +1,16 @@
+{%- comment -%}
+Derives a citation key base for publication `include.p` into `pub_base`.
+Rules: an explicit `key` front-matter field wins. Otherwise take the text inside
+<strong>…</strong> in `venue` (e.g. "HPEC 26" -> "HPEC26"), and append "W" when the
+venue mentions a workshop. Entries with neither get an empty key.
+{%- endcomment -%}
+{%- assign pub_base = "" -%}
+{%- assign pub_explicit = false -%}
+{%- if include.p.key -%}
+  {%- assign pub_base = include.p.key -%}
+  {%- assign pub_explicit = true -%}
+{%- elsif include.p.venue contains "<strong>" -%}
+  {%- assign pub_base = include.p.venue | split: "<strong>" | last | split: "</strong>" | first | remove: " " | strip -%}
+  {%- assign pub_vl = include.p.venue | downcase -%}
+  {%- if pub_vl contains "workshop" -%}{%- assign pub_base = pub_base | append: "W" -%}{%- endif -%}
+{%- endif -%}

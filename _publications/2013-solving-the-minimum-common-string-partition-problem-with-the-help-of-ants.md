@@ -1,6 +1,7 @@
 ---
 title: "Solving the minimum common string partition problem with the help of ants"
 collection: publications
+key: "ICSI13"
 date: 2013-01-01
 authors: "S M Ferdous and M Sohel Rahman"
 venue: "International Conference in Swarm Intelligence (ICSI)"

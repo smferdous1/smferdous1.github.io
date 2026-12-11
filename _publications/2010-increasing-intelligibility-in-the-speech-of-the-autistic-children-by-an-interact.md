@@ -1,6 +1,7 @@
 ---
 title: "Increasing intelligibility in the speech of the autistic children by an interactive computer game"
 collection: publications
+key: "ISM10"
 date: 2010-01-01
 authors: "Md Mustafizur Rahman, S M Ferdous and Syed Ishtiaque Ahmed"
 venue: "2010 IEEE International Symposium on Multimedia"

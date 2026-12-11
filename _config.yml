@@ -81,7 +81,7 @@ analytics:
 # Site Author
 author:
   name             : "S M Ferdous"
-  avatar           : "profile.jpg"
+  avatar           : "ferdous-square.jpg"
   bio              : "Assistant Professor"
   location         : "Charlotte, NC USA"
   employer         : "UNC Charlotte"
@@ -140,6 +140,7 @@ exclude:
   - assets/js/plugins
   - assets/js/vendor
   - config
+  - dev
   - gulpfile.js
   - log
   - node_modules

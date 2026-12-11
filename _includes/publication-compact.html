@@ -1,0 +1,167 @@
+{% include base_path %}
+{%- comment -%} Compact two-line publications list grouped by year, for the lab page, with a click-to-filter topic bar {%- endcomment -%}
+{%- assign pubs = site.publications | sort: "date" | reverse -%}
+{%- assign groups = pubs | group_by_exp: "p", "p.date | date: '%Y'" -%}
+{%- assign min_year = include.since | default: 2018 -%}
+{%- comment -%} Collect the papers that will actually be shown, then the distinct tags among them {%- endcomment -%}
+{%- assign shown = "" | split: "" -%}
+{%- assign tag_pool = "" -%}
+{%- for post in pubs -%}
+  {%- assign y = post.date | date: '%Y' | plus: 0 -%}
+  {%- if y < min_year or post.status == "unpublished" or post.status == "thesis" -%}{%- continue -%}{%- endif -%}
+  {%- assign shown = shown | push: post -%}
+  {%- for tag in post.tags -%}{%- assign tag_pool = tag_pool | append: tag | append: "|" -%}{%- endfor -%}
+{%- endfor -%}
+{%- assign all_tags = tag_pool | split: "|" | uniq | sort_natural -%}
+<div class="lab-pubs-wrap">
+{%- assign min_count = include.min_count | default: 2 -%}
+{%- comment -%} Map each tag to its group from _data/topics.yml; unmapped tags go to "Other" {%- endcomment -%}
+{%- assign claimed = "" -%}
+{%- for grp in site.data.topics -%}{%- for t in grp.tags -%}{%- assign claimed = claimed | append: "|" | append: t | downcase -%}{%- endfor -%}{%- endfor -%}
+{%- assign claimed = claimed | append: "|" -%}
+{%- assign other_tags = "" | split: "" -%}
+{%- for tag in all_tags -%}
+  {%- assign probe = "|" | append: tag | downcase | append: "|" -%}
+  {%- unless claimed contains probe -%}{%- assign other_tags = other_tags | push: tag -%}{%- endunless -%}
+{%- endfor -%}
+{%- if all_tags.size > 0 %}
+<div class="pub-filter" role="toolbar" aria-label="Filter publications by topic">
+  <div class="pub-filter__row">
+    <span class="pub-filter__label">Topics</span>
+    <span class="pub-filter__chips"><button type="button" class="pub-chip is-active" data-tag="" aria-pressed="true">All <span class="pub-chip__n">{{ shown.size }}</span></button></span>
+  </div>
+  {%- assign row_count = site.data.topics.size | plus: 1 -%}
+  {%- for r in (1..row_count) -%}
+    {%- if r <= site.data.topics.size -%}
+      {%- assign grp = site.data.topics[forloop.index0] -%}
+      {%- assign row_name = grp.name -%}{%- assign row_tags = grp.tags -%}
+    {%- else -%}
+      {%- assign row_name = "Other" -%}{%- assign row_tags = other_tags -%}
+    {%- endif -%}
+    {%- assign hidden_n = 0 -%}{%- assign row_html = "" -%}
+    {%- for pass in (1..2) -%}
+    {%- for t in row_tags -%}
+      {%- assign tl = t | downcase -%}
+      {%- assign n = 0 -%}{%- assign label = t -%}
+      {%- for post in shown -%}{%- for pt in post.tags -%}{%- assign ptl = pt | downcase -%}{%- if ptl == tl -%}{%- assign n = n | plus: 1 -%}{%- assign label = pt -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+      {%- if n == 0 -%}{%- continue -%}{%- endif -%}
+      {%- if n >= min_count and pass == 1 -%}
+        {%- capture chip %}<button type="button" class="pub-chip" data-tag="{{ tl }}" aria-pressed="false">{{ label }} <span class="pub-chip__n">{{ n }}</span></button>{% endcapture -%}
+        {%- assign row_html = row_html | append: chip -%}
+      {%- elsif n < min_count and pass == 2 -%}
+        {%- capture chip %}<button type="button" class="pub-chip pub-chip--rare" data-tag="{{ tl }}" aria-pressed="false" hidden>{{ label }} <span class="pub-chip__n">{{ n }}</span></button>{% endcapture -%}
+        {%- assign row_html = row_html | append: chip -%}
+        {%- assign hidden_n = hidden_n | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- endfor -%}
+    {%- if row_html != "" %}
+  <div class="pub-filter__row">
+    <span class="pub-filter__label">{{ row_name }}</span>
+    <span class="pub-filter__chips">{{ row_html }}{% if hidden_n > 0 %}<button type="button" class="pub-chip pub-chip--more" aria-expanded="false">+{{ hidden_n }} more</button>{% endif %}</span>
+  </div>
+    {%- endif -%}
+  {%- endfor %}
+</div>
+{%- endif %}
+<div class="lab-pubs">
+{%- for group in groups -%}
+  {%- assign year = group.name | plus: 0 -%}
+  {%- if year < min_year -%}{%- continue -%}{%- endif -%}
+  <h3 class="pub-year" id="y{{ group.name }}">{{ group.name }}</h3>
+  <ul class="pub-list pub-list--compact">
+    {%- for post in group.items -%}
+      {%- if post.status == "unpublished" or post.status == "thesis" -%}{%- continue -%}{%- endif -%}
+      {%- comment -%} Citation key: base from pub-key.html, plus a/b/c when the same venue repeats this year {%- endcomment -%}
+      {%- include pub-key.html p=post -%}
+      {%- assign pub_key = pub_base -%}
+      {%- if pub_base != "" and pub_explicit == false -%}
+        {%- assign my_base = pub_base -%}
+        {%- assign my_index = forloop.index0 -%}
+        {%- assign total = 0 -%}{%- assign idx = 0 -%}
+        {%- for q in group.items -%}
+          {%- if q.status == "unpublished" or q.status == "thesis" -%}{%- continue -%}{%- endif -%}
+          {%- include pub-key.html p=q -%}
+          {%- if pub_base == my_base and pub_explicit == false -%}
+            {%- assign total = total | plus: 1 -%}
+            {%- if forloop.index0 < my_index -%}{%- assign idx = idx | plus: 1 -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- assign pub_key = my_base -%}
+        {%- if total > 1 -%}
+          {%- assign letters = "abcdefghij" | split: "" -%}
+          {%- assign pub_key = my_base | append: letters[idx] -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- assign tag_list = "" -%}
+      {%- for tag in post.tags -%}{%- assign tag_list = tag_list | append: "|" | append: tag | downcase -%}{%- endfor -%}
+      <li class="pub-item"{% if pub_key != "" %} id="pub-{{ pub_key }}"{% endif %} data-tags="{{ tag_list }}|">
+        {% if pub_key != "" %}<span class="pub-key">[{{ pub_key }}]</span> {% endif %}<span class="pub-title">{{ post.title }}</span>
+        {%- if post.paperurl %} <a href="{{ post.paperurl }}" title="PDF"><i class="fas fa-fw fa-file-pdf" style="color:darkcyan" aria-hidden="true"></i></a>{% endif -%}
+        {%- if post.link %} <a href="{{ post.link }}" title="Publisher"><i class="fas fa-fw fa-link" style="color:darkcyan" aria-hidden="true"></i></a>{% endif -%}
+        {%- if post.arxiv %} <a href="{{ post.arxiv }}" title="arXiv"><i class="ai ai-arxiv-square" style="color:darkcyan" aria-hidden="true"></i></a>{% endif -%}
+        {%- if post.code %} <a href="{{ post.code }}" title="Code"><i class="fas fa-fw fa-code" aria-hidden="true"></i></a>{% endif -%}
+        {%- if post.github %} <a href="{{ post.github }}" title="GitHub"><i class="fab fa-fw fa-github" aria-hidden="true"></i></a>{% endif -%}
+        {%- if post.award %} <span class="pub-award" title="Best Paper Award" style="color:red"><i class="fas fa-trophy" aria-hidden="true"></i> Best paper</span>{% endif -%}
+        {%- if post.news %} <a href="{{ post.news }}">[news]</a>{% endif %}
+        <br>
+        <span class="pub-authors">{{ post.author | default: post.authors }}</span>.
+        {%- if post.venue %} <span class="pub-venue">{{ post.venue }}</span>{% endif -%}
+        {%- if post.icore %} <span class="pub-icore">ICORE {{ post.icore }}</span>{% endif -%}
+        {%- if post.tags and post.tags.size > 0 -%}
+          {%- for tag in post.tags %} <button type="button" class="tag-badge" data-tag="{{ tag | downcase }}">{{ tag }}</button>{% endfor -%}
+        {%- endif %}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endfor -%}
+<p class="pub-empty" hidden>No publications match this topic.</p>
+</div>
+<script>
+(function () {
+  var wrap = document.currentScript.parentNode;
+  var chips = wrap.querySelectorAll('.pub-chip[data-tag]');
+  function expand(row) {
+    var rare = row.querySelectorAll('.pub-chip--rare');
+    for (var i = 0; i < rare.length; i++) rare[i].hidden = false;
+    var more = row.querySelector('.pub-chip--more');
+    if (more) more.hidden = true;
+  }
+  var items = wrap.querySelectorAll('.pub-item');
+  var years = wrap.querySelectorAll('.pub-year');
+  var empty = wrap.querySelector('.pub-empty');
+  var box = wrap.querySelector('.lab-pubs');
+  function apply(tag) {
+    var shown = 0;
+    for (var i = 0; i < items.length; i++) {
+      var on = !tag || items[i].getAttribute('data-tags').indexOf('|' + tag + '|') !== -1;
+      items[i].hidden = !on;
+      if (on) shown++;
+    }
+    for (var j = 0; j < years.length; j++) {
+      var list = years[j].nextElementSibling;
+      years[j].hidden = !list.querySelector('.pub-item:not([hidden])');
+    }
+    for (var k = 0; k < chips.length; k++) {
+      var active = chips[k].getAttribute('data-tag') === (tag || '');
+      chips[k].classList.toggle('is-active', active);
+      chips[k].setAttribute('aria-pressed', active ? 'true' : 'false');
+      if (active && chips[k].hidden) expand(chips[k].parentNode);
+    }
+    empty.hidden = shown > 0;
+    box.scrollTop = 0;
+  }
+  wrap.addEventListener('click', function (e) {
+    var t = e.target.closest('.pub-chip, .tag-badge');
+    if (!t) return;
+    if (t.classList.contains('pub-chip--more')) { expand(t.parentNode); return; }
+    var tag = t.getAttribute('data-tag') || '';
+    var current = wrap.querySelector('.pub-chip.is-active').getAttribute('data-tag');
+    if (t.classList.contains('tag-badge') && tag === current) tag = '';
+    apply(tag);
+  });
+  var m = location.hash.match(/topic=([^&]+)/);
+  if (m) apply(decodeURIComponent(m[1]).toLowerCase());
+})();
+</script>
+</div>

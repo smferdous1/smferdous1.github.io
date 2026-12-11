@@ -7,4 +7,5 @@ venue: "40th ACM International Conference on Supercomputing (<strong>ICS 26</str
 link: "https://doi.org/10.1145/3797905.3807875"
 arxiv: "https://arxiv.org/abs/2604.06596"
 icore: "A"
+tags: ["graph-based learning", "label propagation", "GPU", "dynamic"]
 ---

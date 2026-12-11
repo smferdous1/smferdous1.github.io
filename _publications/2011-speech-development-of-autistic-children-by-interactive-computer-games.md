@@ -1,6 +1,7 @@
 ---
 title: "Speech development of autistic children by interactive computer games"
 collection: publications
+key: "ITSE11"
 date: 2011-01-01
 authors: "Mustafizur Rahman, S M Ferdous, Syed Ishtiaque Ahmed and Anika Anwar"
 venue: "Interactive Technology and Smart Education (2011) 8 (4): 208–223"

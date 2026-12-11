@@ -1,0 +1,17 @@
+# Software released by the AlgoHPC lab. Rendered in the Software section of the lab page.
+# keys: citation keys of the companion papers (each links to the publications list), optional.
+- name: Picasso
+  url: https://github.com/smferdous1/Picasso
+  language: C++ / CUDA
+  description: Memory-efficient sequential and GPU graph coloring using palettes, developed for grouping Pauli strings in quantum chemistry measurements.
+  keys: [IPDPS24]
+- name: GraST
+  url: https://github.com/smferdous1/GraST
+  language: C++
+  description: Semi-streaming graph algorithms for approximate maximum weight matching, minimum weight edge cover, and k-disjoint matching.
+  keys: [SEA24, ESA24]
+- name: Submodular-b-matching
+  url: https://github.com/smferdous1/Submodular-b-matching
+  language: C++ / OpenMP
+  description: Serial and parallel Local Lazy Greedy algorithms for maximum weight submodular b-matching, applied to task assignment for Fock matrix computation in NWChemEx.
+  keys: [ACDA21]

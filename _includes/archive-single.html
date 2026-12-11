@@ -40,6 +40,8 @@
       {% if post.collection == 'publications'  %}
         <!--<a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a> -->
         {{ title }}
+      {% elsif post.collection == 'teaching' %}
+        {{ title }}
       {% endif %}
     </h2>
     

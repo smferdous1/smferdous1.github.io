@@ -1,0 +1,36 @@
+# Topic groups for the publication filter on the lab page.
+# Tags are matched case-insensitively against the `tags:` list in each _publications file.
+# Any tag not listed here is shown under "Other".
+- name: Problems
+  tags:
+    - matching
+    - edge cover
+    - submodular function
+    - partitioning
+    - scheduling
+    - routing
+    - graph coloring
+    - network alignment
+    - influence maximization
+    - hypergraph
+    - k-disjoint matching
+    - graph sparsification
+    - label propagation
+    - schema join
+    - algebraic multigrid
+- name: Models
+  tags:
+    - streaming
+    - shared-memory
+    - distributed-memory
+    - GPU
+    - dynamic
+- name: Applications
+  tags:
+    - graph-based learning
+    - GNN
+    - EDA
+    - quantum computing
+    - federated learning
+    - privacy
+    - computational chemistry

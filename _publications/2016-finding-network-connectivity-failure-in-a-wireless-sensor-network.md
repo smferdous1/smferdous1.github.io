@@ -1,6 +1,7 @@
 ---
 title: "Finding network connectivity failure in a Wireless Sensor Network"
 collection: publications
+key: "WD16"
 date: 2016-05-02
 authors: "S M Ferdous, Md Mustafizur Rahman and Mahmuda Naznin"
 venue: "2016 Wireless Days (WD)"

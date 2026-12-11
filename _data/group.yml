@@ -1,0 +1,27 @@
+# Members of the AlgoHPC lab (Algorithms and High-Performance Computing, UNC Charlotte).
+# Each entry supports: name, role, dates, photo (file in /images/), email,
+# website, scholar, github, linkedin, interests, and (for alumni) now.
+# Leave `photo` blank to show an initials avatar.
+
+faculty:
+  - name: S M Ferdous
+    role: Assistant Professor, Computer Science
+    dates: Faculty
+    photo: ferdous-square.jpg
+    website: /
+    email: sferdou1@charlotte.edu
+    scholar: https://scholar.google.com/citations?hl=en&user=pqbWrO0AAAAJ
+    interests: Streaming, parallel, and distributed algorithms for combinatorial optimization
+
+phd:
+  - name: Bholanath Das
+    role: PhD Student
+    dates: Aug 2026 – present
+    photo: bholanath-das-square.jpg
+    interests:
+
+masters: []
+
+undergrad: []
+
+alumni: []

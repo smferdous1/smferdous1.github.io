@@ -75,11 +75,6 @@ h1, h2, h3, h4, h5,
 
 
 /* Per-tag colors (extend as you like) */
-.tag-badge[data-tag="streaming"]   { background: #eaf7ff; border-color: #bfe6ff; }
-.tag-badge[data-tag="parallel"]    { background: #f4ecff; border-color: #dbc9ff; }
-.tag-badge[data-tag="distributed"] { background: #eefaf0; border-color: #cfefd6; }
-.tag-badge[data-tag="quantum"]     { background: #fff6e8; border-color: #ffdfb3; }
-.tag-badge[data-tag="hpc"]         { background: #eef7ff; border-color: #cadfff; }
 
 /* ---------- Global Font Size Overrides ---------- */
 
@@ -104,3 +99,231 @@ table {
   font-size: 0.9rem;
 }
 
+
+/* === AlgoHPC lab page === */
+.lab-members {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem 1.5rem;
+  margin: .5rem 0 1.5rem;
+}
+.lab-member {
+  display: flex;
+  gap: .9rem;
+  align-items: flex-start;
+}
+.lab-member__photo {
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #e5e5e5;
+}
+.lab-member__initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9eef3;
+  color: #4a5a6a;
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+}
+.lab-member__name {
+  font-weight: 700;
+  font-size: 1rem;
+}
+.lab-member__role {
+  color: #555;
+  font-size: .85rem;
+}
+.lab-member__interests {
+  margin-top: .25rem;
+  font-size: .82rem;
+  color: #666;
+}
+.lab-member__links {
+  margin-top: .3rem;
+  font-size: 1rem;
+}
+.lab-member__links a { margin-right: .35rem; color: #555; }
+.lab-member__links a:hover { color: #000; }
+
+.lab-alumni { margin-bottom: 1.5rem; }
+
+/* AlgoHPC lab title: regular weight, with the acronym letters in green */
+.lab-title {
+  font-weight: 400;
+  color: #8a9096;          /* light gray for the ordinary letters */
+}
+.lab-k {
+  font-weight: 400;
+  color: #005035;          /* UNC Charlotte green */
+}
+.lab-tagline {
+  margin: -.5rem 0 1.25rem;
+  font-family: "Merriweather", Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: #6b7075;
+}
+
+/* Scrollable news box on the lab page */
+.lab-news {
+  max-height: 22rem;
+  overflow-y: auto;
+  padding: .75rem 1rem .75rem .5rem;
+  margin: .5rem 0 1.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fafafa;
+}
+.lab-news ul { margin: 0; }
+.lab-news li {
+  margin-bottom: .3rem;
+  line-height: 1.3;
+  font-size: .76rem;
+}
+
+/* Scrollable compact publications box on the lab page */
+.lab-pubs {
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: .25rem 1rem .75rem 1rem;
+  margin: .5rem 0 1.5rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fafafa;
+}
+.lab-pubs .pub-year {
+  margin: .9rem 0 .35rem;
+  font-size: .95rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+.lab-pubs .pub-year:first-child { margin-top: .5rem; }
+.pub-list--compact .pub-item {
+  margin: .25rem 0;
+  line-height: 1.3;
+  font-size: .76rem;
+}
+.pub-list--compact .pub-title { font-weight: 600; }
+.pub-list--compact .pub-authors,
+.pub-list--compact .pub-venue { color: #555; font-size: .72rem; }
+.pub-icore {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: 0 .4rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  color: #1a4d8f;
+  background: #eaf1fb;
+  border: 1px solid #c9dbf3;
+}
+.pub-list--compact .pub-key {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .72rem;
+  color: #005035;
+}
+
+/* ---------- Publication topic filter ---------- */
+.pub-filter { margin: .25rem 0 .6rem; }
+.pub-filter__row {
+  display: flex;
+  align-items: flex-start;
+  gap: .4rem;
+  margin: .3rem 0;
+}
+.pub-filter__label {
+  flex: 0 0 6.5rem;
+  padding-top: .2rem;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: #6b7075;
+}
+.pub-filter__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+}
+@media (max-width: 600px) {
+  .pub-filter__row { flex-direction: column; gap: .15rem; }
+  .pub-filter__label { flex: none; }
+}
+.pub-chip {
+  display: inline-block;
+  margin: 0;
+  padding: .1rem .6rem;
+  border: 1px solid #b9d4c7;
+  border-radius: 999px;
+  background: #e8f1ec;
+  color: #1f3d31;
+  font-family: inherit;
+  font-size: .72rem;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.pub-chip:hover { background: #d4e6dc; border-color: #005035; color: #005035; }
+.pub-chip.is-active {
+  background: #005035;
+  border-color: #005035;
+  color: #fff;
+}
+.pub-chip__n {
+  opacity: .7;
+  font-size: .66rem;
+  margin-left: .1rem;
+}
+.pub-chip--more {
+  background: #fff;
+  border-style: dashed;
+  border-color: #b0b6bb;
+  color: #6b7075;
+}
+.pub-chip[hidden] { display: none; }
+.pub-list--compact .tag-badge {
+  margin-left: .25rem;
+  padding: 0 .45rem;
+  border: 1px solid #c9ddd3;
+  border-radius: 999px;
+  background: #eaf3ee;
+  color: #2f4f41;
+  font-family: inherit;
+  font-size: .66rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.pub-list--compact .tag-badge:hover { background: #d4e6dc; border-color: #005035; color: #005035; }
+.pub-empty { font-size: .8rem; color: #6b7075; margin: .75rem 0; }
+.pub-item[hidden], .pub-year[hidden] { display: none; }
+
+/* ---------- Lab research themes and awards ---------- */
+.lab-awards li { margin-bottom: .35rem; }
+.pub-item:target { background: #fff6d6; }
+
+/* Inline lab name in body text: bold and green */
+.lab-name { font-weight: 700; color: #005035; }
+
+/* ---------- Lab software list ---------- */
+.lab-software { list-style: none; margin-left: 0; padding-left: 0; }
+.lab-software li { margin: 0 0 .7rem; line-height: 1.4; }
+.lab-software li a strong { color: inherit; }
+.lab-software__lang {
+  display: inline-block;
+  margin-left: .35rem;
+  padding: 0 .45rem;
+  border-radius: 999px;
+  border: 1px solid #dfe3e6;
+  background: #f5f7f8;
+  font-size: .7rem;
+  color: #555;
+}
+.lab-software .pub-key {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .78rem;
+  color: #005035;
+  text-decoration: none;
+}
