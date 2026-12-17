@@ -46,7 +46,8 @@ computing, and quantum computing. See [how to join](#join-the-lab) below.
 ## Lab news
 
 <div class="lab-news" markdown="1">
-* **Dec 2026** Paper <span style="color:green">accepted</span> at the SIAM Conference on Applied and Computational Discrete Algorithms (ACDA 2027)!
+* **Dec 2026** Paper <span style="color:green">accepted</span> at [ICLR 2027](https://iclr.cc/)! Here is the [preprint](https://arxiv.org/abs/2610.09059).
+* **Dec 2026** Paper <span style="color:green">accepted</span> at the SIAM Conference on Applied and Computational Discrete Algorithms ([ACDA 2027](https://www.siam.org/conferences-events/siam-conferences/acda27/))! Here is the [preprint](https://arxiv.org/abs/2612.14137).
 * **Dec 2026** Agreed to serve as a Program Committee member at ICPP 2027 and SC 2027.
 * **Oct 2026** Serving as Program Committee member in IPDPS 2027.
 * **Sept 2026** Four papers are <span style="color:green">accepted</span> at IEEE HPEC 2026!
@@ -70,6 +71,37 @@ computing, and quantum computing. See [how to join](#join-the-lab) below.
 * **Feb 2025** Participated in the 3-day long ICERM workshop on [Fusing Theory and Practice of Graph Algorithms](https://icerm.brown.edu/program/hot_topics_workshop/htw-25-ftpga) and prestented a lightning talk.
 * **Jan 2025** [Paper](https://www.sciencedirect.com/science/article/pii/S0743731525000048) <span style="color:green">accepted</span> at [_Journal of Parallel and Distributed Computing_](https://www.sciencedirect.com/journal/journal-of-parallel-and-distributed-computing)
 </div>
+<div class="lab-pager lab-pager--news" hidden>
+  <button type="button" class="lab-pager__prev">&lsaquo; Newer</button>
+  <span class="lab-pager__status"></span>
+  <button type="button" class="lab-pager__next">Older &rsaquo;</button>
+</div>
+<script>
+(function () {
+  var PAGE = 15;
+  var box = document.querySelector('.lab-news');
+  var items = box.querySelectorAll('li');
+  var pager = document.querySelector('.lab-pager--news');
+  var status = pager.querySelector('.lab-pager__status');
+  var prev = pager.querySelector('.lab-pager__prev');
+  var next = pager.querySelector('.lab-pager__next');
+  var page = 0;
+  var pages = Math.max(1, Math.ceil(items.length / PAGE));
+  function show() {
+    for (var i = 0; i < items.length; i++) {
+      items[i].hidden = (i < page * PAGE || i >= (page + 1) * PAGE);
+    }
+    pager.hidden = pages <= 1;
+    prev.disabled = page === 0;
+    next.disabled = page >= pages - 1;
+    status.textContent = (page * PAGE + 1) + '\u2013' + Math.min(items.length, (page + 1) * PAGE) + ' of ' + items.length;
+    box.scrollTop = 0;
+  }
+  prev.addEventListener('click', function () { if (page > 0) { page--; show(); } });
+  next.addEventListener('click', function () { if (page < pages - 1) { page++; show(); } });
+  show();
+})();
+</script>
 
 ## Research
 
@@ -95,7 +127,7 @@ performance.
 
 ## Publications
 
-For conference papers, the current [CORE](https://portal.core.edu.au/conf-ranks/) ranking of the venue is shown. A complete list is in the [CV]({{ base_path }}/files/pdf/CV-Ferdous.pdf) and on [Google Scholar]({{ site.author.googlescholar }}).
+For conference papers, the [CORE](https://portal.core.edu.au/conf-ranks/) ranking of the venue at the time of entry is shown. A complete list is in the [CV]({{ base_path }}/files/pdf/CV-Ferdous.pdf) and on [Google Scholar]({{ site.author.googlescholar }}).
 
 {% include publication-compact.html %}
 

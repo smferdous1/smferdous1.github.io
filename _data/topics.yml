@@ -14,6 +14,7 @@
     - influence maximization
     - hypergraph
     - k-disjoint matching
+    - k-disjoint graph
     - graph sparsification
     - label propagation
     - schema join

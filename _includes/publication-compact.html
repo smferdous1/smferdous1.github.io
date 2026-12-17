@@ -117,6 +117,11 @@
 {%- endfor -%}
 <p class="pub-empty" hidden>No publications match this topic.</p>
 </div>
+<div class="lab-pager" hidden>
+  <button type="button" class="lab-pager__prev">&lsaquo; Newer</button>
+  <span class="lab-pager__status"></span>
+  <button type="button" class="lab-pager__next">Older &rsaquo;</button>
+</div>
 <script>
 (function () {
   var wrap = document.currentScript.parentNode;
@@ -139,12 +144,21 @@
     }
     return true;
   }
+  var PAGE = {{ include.per_page | default: 15 }};
+  var page = 0;
+  var pager = wrap.querySelector('.lab-pager');
+  var status = pager.querySelector('.lab-pager__status');
+  var prev = pager.querySelector('.lab-pager__prev');
+  var next = pager.querySelector('.lab-pager__next');
   function apply() {
-    var shown = 0;
+    var matched = [];
     for (var i = 0; i < items.length; i++) {
-      var on = matches(items[i]);
-      items[i].hidden = !on;
-      if (on) shown++;
+      if (matches(items[i])) matched.push(items[i]); else items[i].hidden = true;
+    }
+    var pages = Math.max(1, Math.ceil(matched.length / PAGE));
+    if (page >= pages) page = pages - 1;
+    for (var m = 0; m < matched.length; m++) {
+      matched[m].hidden = (m < page * PAGE || m >= (page + 1) * PAGE);
     }
     for (var j = 0; j < years.length; j++) {
       var list = years[j].nextElementSibling;
@@ -157,12 +171,21 @@
       chips[k].setAttribute('aria-pressed', active ? 'true' : 'false');
       if (active && chips[k].hidden) expand(chips[k].parentNode);
     }
-    empty.hidden = shown > 0;
+    empty.hidden = matched.length > 0;
+    pager.hidden = pages <= 1;
+    prev.disabled = page === 0;
+    next.disabled = page >= pages - 1;
+    var first = matched.length ? page * PAGE + 1 : 0;
+    var last = Math.min(matched.length, (page + 1) * PAGE);
+    status.textContent = first + '\u2013' + last + ' of ' + matched.length;
     box.scrollTop = 0;
   }
+  prev.addEventListener('click', function () { if (page > 0) { page--; apply(); } });
+  next.addEventListener('click', function () { page++; apply(); });
   function toggle(tag) {
     var i = selected.indexOf(tag);
     if (i === -1) selected.push(tag); else selected.splice(i, 1);
+    page = 0;
     apply();
   }
   wrap.addEventListener('click', function (e) {
@@ -170,15 +193,15 @@
     if (!t) return;
     if (t.classList.contains('pub-chip--more')) { expand(t.parentNode); return; }
     var tag = t.getAttribute('data-tag') || '';
-    if (tag === '') { selected = []; apply(); return; }
+    if (tag === '') { selected = []; page = 0; apply(); return; }
     toggle(tag);
   });
   var m = location.hash.match(/topic=([^&]+)/);
   if (m) {
     var parts = decodeURIComponent(m[1]).toLowerCase().split(',');
     for (var i = 0; i < parts.length; i++) if (parts[i]) selected.push(parts[i]);
-    apply();
   }
+  apply();
 })();
 </script>
 </div>

@@ -336,3 +336,28 @@ table {
 .sidebar ul li a { color: #333; text-decoration: none; border-bottom: 1px solid #d5d8db; }
 .sidebar ul li a:hover { color: #005035; border-color: #005035; }
 .pub-filter__hint { font-size: .7rem; color: #8a9096; align-self: center; }
+
+/* ---------- Pager under the news and publications boxes ---------- */
+.lab-pager {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .6rem;
+  margin: -1rem 0 1.5rem;
+  font-size: .76rem;
+  color: #6b7075;
+}
+.lab-pager button {
+  padding: .1rem .6rem;
+  border: 1px solid #b9d4c7;
+  border-radius: 999px;
+  background: #e8f1ec;
+  color: #1f3d31;
+  font-family: inherit;
+  font-size: .74rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.lab-pager button:hover:not([disabled]) { background: #d4e6dc; border-color: #005035; color: #005035; }
+.lab-pager button[disabled] { opacity: .45; cursor: default; }
+.lab-news li[hidden] { display: none; }
