@@ -14,6 +14,7 @@ sidebar:
       - [Research](#research)
       - [Publications](#publications)
       - [Software](#software)
+      - [Service](#service)
       - [Awards and honors](#awards-and-honors)
       - [People](#people)
       - [Join the lab](#join-the-lab)
@@ -144,16 +145,13 @@ For conference papers, the [CORE](https://portal.core.edu.au/conf-ranks/) rankin
 {% endfor -%}
 </ul>
 
+## Service
+
+{% include lab-service.html %}
+
 ## Awards and honors
 
-<div class="lab-awards" markdown="1">
-* **2025** Best Paper Award, European Symposium on Algorithms (ESA 2025, Track B), for *Weighted Matching in a Poly-Streaming Model* [[ESA25a]](#pub-ESA25a). Covered by [PNNL](https://www.pnnl.gov/news-media/massive-datasets-meet-their-match) and [Purdue CS](https://www.cs.purdue.edu/news/articles/2025/massive-datasets-meet-their-match.html).
-* **2025** Best Paper Award, ACM International Conference on Supercomputing (ICS 2025), for *DIMPLES* [[ICS25]](#pub-ICS25).
-* **2025** Ferdous receives the Exceptional Contribution Award, Pacific Northwest National Laboratory.
-* **2025** Picasso [[IPDPS24]](#pub-IPDPS24) featured in [PNNL news](https://www.pnnl.gov/news-media/scientists-speed-groundwork-essential-quantum-computing), [Quantum Computing Report](https://quantumcomputingreport.com/pnnl-develops-picasso-algorithm-to-accelerate-quantum-data-preparation-by-85-percent-using-graph-coloring-and-clique-partitioning/), [Inside HPC](https://insidehpc.com/2025/04/sparsification-pnnl-slims-down-data-for-quantum/), and [The Quantum Insider](https://thequantuminsider.com/2025/04/24/scientists-speed-up-the-groundwork-essential-for-quantum-computing/).
-* **2024** Ferdous receives the Outstanding Performance Award, Pacific Northwest National Laboratory, for research project leadership, high-impact scientific artifacts, and mentorship of interns.
-* **2022 – 2025** Ferdous receives the [Linus Pauling Distinguished Postdoctoral Fellowship](https://www.pnnl.gov/projects/linus-pauling-distinguished-postdoctoral-fellowship/alumni), Pacific Northwest National Laboratory.
-</div>
+{% include lab-awards.html %}
 
 ## People
 

@@ -1,0 +1,17 @@
+{%- comment -%} Awards, coverage, and fellowships from _data/awards.yml, newest first. Items with web: false are CV-only. {%- endcomment -%}
+{%- assign items = "" | split: "" -%}
+{%- for a in site.data.awards.awards -%}{%- unless a.web == false -%}{%- assign items = items | push: a -%}{%- endunless -%}{%- endfor -%}
+{%- for a in site.data.awards.coverage -%}{%- unless a.web == false -%}{%- assign items = items | push: a -%}{%- endunless -%}{%- endfor -%}
+{%- for a in site.data.awards.fellowships -%}{%- unless a.web == false -%}{%- assign items = items | push: a -%}{%- endunless -%}{%- endfor -%}
+{%- assign items = items | sort: "year" | reverse -%}
+<ul class="lab-awards">
+{%- for a in items -%}
+  {%- assign when = a.year -%}
+  {%- if a.start %}{% assign when = a.start | append: " – " | append: a.end %}{% endif %}
+  {%- capture body -%}{%- if a.recipient %}{{ a.recipient }} receives the {% endif %}{{ a.text }}{%- endcapture -%}
+  <li><strong>{{ when }}</strong> {{ body | markdownify | remove: "<p>" | remove: "</p>" | strip }}
+    {%- if a.pubkey %} <a class="pub-key" href="#pub-{{ a.pubkey }}">[{{ a.pubkey }}]</a>{% endif -%}
+    {%- if a.coverage %} Covered by {% for c in a.coverage %}<a href="{{ c.url }}">{{ c.label }}</a>{% if forloop.last %}.{% elsif forloop.rindex == 2 %} and {% else %}, {% endif %}{% endfor %}{% endif -%}
+  </li>
+{%- endfor %}
+</ul>

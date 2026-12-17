@@ -361,3 +361,12 @@ table {
 .lab-pager button:hover:not([disabled]) { background: #d4e6dc; border-color: #005035; color: #005035; }
 .lab-pager button[disabled] { opacity: .45; cursor: default; }
 .lab-news li[hidden] { display: none; }
+
+/* ---------- Service list ---------- */
+.lab-service li { margin-bottom: .5rem; line-height: 1.5; }
+.lab-awards .pub-key {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: .78rem;
+  color: #005035;
+  text-decoration: none;
+}

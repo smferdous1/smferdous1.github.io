@@ -1,0 +1,7 @@
+{%- comment -%} Program committee and journal reviewing from _data/service.yml {%- endcomment -%}
+<ul class="lab-service">
+  <li><strong>Program committee member.</strong>
+    {%- for s in site.data.service.program_committee %} {{ s.venue }}{% if s.note %} {{ s.note }}{% endif %} ({{ s.years | join: ", " }}){% if forloop.last %}.{% else %},{% endif %}{% endfor %}
+  </li>
+  <li><strong>Journal reviewer.</strong> {{ site.data.service.journal_reviewer | join: ", " }}.</li>
+</ul>

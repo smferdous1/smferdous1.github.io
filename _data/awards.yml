@@ -1,0 +1,75 @@
+# Awards, fellowships, and news coverage. Single source for the lab page and the CV.
+#
+# text   Markdown: **bold**, *italic*, [label](url). Converted to LaTeX for the CV.
+# year   year used for ordering; add start/end for a period
+# web    false keeps the item in the CV only (default true)
+# recipient  "Ferdous" renders "Ferdous receives the ..." on the website
+# pubkey citation key of the related paper; the website links it to the publication entry
+# coverage  list of {label, url} shown on the website as "Covered by ..."
+
+fellowships:
+  - year: 2025
+    start: 2022
+    end: 2025
+    recipient: Ferdous
+    text: "**[Linus Pauling Distinguished Postdoctoral Fellowship](https://www.pnnl.gov/projects/linus-pauling-distinguished-postdoctoral-fellowship/alumni)** at Pacific Northwest National Laboratory."
+  - year: 2021
+    start: 2020
+    end: 2021
+    web: false
+    text: "**John R. Rice Fellowship** for Scientific Computing, Purdue University."
+  - year: 2016
+    start: 2015
+    end: 2016
+    web: false
+    text: "**Ross Fellowship** for incoming graduate student at Purdue University."
+  - year: 2011
+    start: 2006
+    end: 2011
+    web: false
+    text: "**Dean's list** and **Merit scholarship** at BUET."
+
+awards:
+  - year: 2025
+    recipient: Ferdous
+    text: "**Exceptional Contribution Award** at Pacific Northwest National Laboratory."
+  - year: 2025
+    pubkey: ESA25a
+    text: "**Best paper award** at the European Symposium on Algorithms (ESA 2025, Track B) for *Weighted Matching in a Poly-Streaming Model*."
+    coverage:
+      - label: PNNL
+        url: https://www.pnnl.gov/news-media/massive-datasets-meet-their-match
+      - label: Purdue CS
+        url: https://www.cs.purdue.edu/news/articles/2025/massive-datasets-meet-their-match.html
+  - year: 2025
+    pubkey: ICS25
+    text: "**Best paper award** at the ACM International Conference on Supercomputing (ICS 2025) for *DIMPLES*."
+  - year: 2024
+    recipient: Ferdous
+    text: "**Outstanding Performance Award** at Pacific Northwest National Laboratory in recognition of outstanding contribution in exceptional research project leadership, development of high-impact scientific artifacts, and mentorship of multiple interns."
+  - year: 2021
+    web: false
+    text: "**Selected for participation** in week-long *Argonne Training Program on Extreme-Scale Computing (ATPESC)* 2021."
+  - year: 2018
+    web: false
+    text: "**Travel grant** for SIAM Combinatorial Scientific Computing Workshop in Bergen, Norway."
+  - year: 2017
+    web: false
+    text: "**Third best prize** on SIAM Computational Science and Engineering student poster competition at Purdue University."
+  - year: 2016
+    web: false
+    text: "**Travel and accommodation grant** for attending week-long SAMSI summer school on optimization at Research Triangle Park, NC."
+  - year: 2008
+    web: false
+    text: "**Tenth among 50 teams** in ACM International Collegiate Programming Regional Contest (ICPC) (Dhaka Site)."
+
+coverage:
+  - year: 2025
+    web: false
+    text: "**PNNL news on our best paper award at ESA 2025:** [pnnl.gov/news-media/massive-datasets-meet-their-match](https://www.pnnl.gov/news-media/massive-datasets-meet-their-match)."
+  - year: 2025
+    pubkey: IPDPS24
+    text: "Picasso featured in [PNNL news](https://www.pnnl.gov/news-media/scientists-speed-groundwork-essential-quantum-computing), [Quantum Computing Report](https://quantumcomputingreport.com/pnnl-develops-picasso-algorithm-to-accelerate-quantum-data-preparation-by-85-percent-using-graph-coloring-and-clique-partitioning/), [Inside HPC](https://insidehpc.com/2025/04/sparsification-pnnl-slims-down-data-for-quantum/), [The Quantum Insider](https://thequantuminsider.com/2025/04/24/scientists-speed-up-the-groundwork-essential-for-quantum-computing/), and the [DOE Office of Science research news update](https://content.govdelivery.com/accounts/USDOEOS/bulletins/3e5a59a)."
+  - year: 2022
+    web: false
+    text: "**Purdue CS news on the Pauling Fellowship:** [cs.purdue.edu/news/articles/2022/s-m-ferdous-named-pauling-fellow.html](https://www.cs.purdue.edu/news/articles/2022/s-m-ferdous-named-pauling-fellow.html)."

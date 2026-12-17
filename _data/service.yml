@@ -1,0 +1,55 @@
+# Professional service. Single source for the lab page and the CV.
+# The website shows program_committee and journal_reviewer; the CV shows all three groups.
+
+program_committee:
+  - venue: SC
+    name: International Conference for High Performance Computing, Networking, Storage and Analysis
+    years: [2025, 2026, 2027]
+    note: Algorithms track
+  - venue: IPDPS
+    name: IEEE International Parallel and Distributed Processing Symposium
+    years: [2024, 2025, 2027]
+  - venue: ICPP
+    name: International Conference on Parallel Processing
+    years: [2027]
+  - venue: ESA
+    name: European Symposium on Algorithms
+    years: [2025]
+    note: Track B
+  - venue: ALENEX
+    name: SIAM Symposium on Algorithm Engineering and Experiments
+    years: [2026, 2027]
+  - venue: ACDA
+    name: SIAM Conference on Applied and Computational Discrete Algorithms
+    years: [2025]
+  - venue: WSDM
+    name: ACM International Conference on Web Search and Data Mining
+    years: [2026]
+    note: Demo track
+  - venue: GrAPL
+    name: Workshop on Graphs, Architectures, Programming, and Learning
+    years: [2025, 2026]
+
+journal_reviewer:
+  - VLDB Journal
+  - Parallel Computing
+  - SIAM Journal on Matrix Analysis and Applications (SIMAX)
+  - ACM Transactions on Parallel Computing (TOPC)
+  - IEEE Transactions on Parallel and Distributed Systems (TPDS)
+  - Springer Journal of Combinatorial Optimization (JOCO)
+  - ACM Journal of Experimental Algorithmics (JEA)
+  - PLOS ONE
+
+external_review:
+  - venue: ACDA
+    name: SIAM Conference on Applied and Computational Discrete Algorithms
+    years: [2021, 2023]
+  - venue: SEA
+    name: Symposium on Experimental Algorithms
+    years: [2022]
+  - venue: ESA
+    name: European Symposium on Algorithms
+    years: [2024]
+  - venue: WALCOM
+    name: International Conference and Workshops on Algorithms and Computation
+    years: [2019]
