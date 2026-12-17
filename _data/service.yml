@@ -1,32 +1,40 @@
 # Professional service. Single source for the lab page and the CV.
 # The website shows program_committee and journal_reviewer; the CV shows all three groups.
+# url    conference website; the venue name is linked to it on both the website and the CV
 
 program_committee:
   - venue: SC
+    url: https://supercomputing.org/
     name: International Conference for High Performance Computing, Networking, Storage and Analysis
     years: [2025, 2026, 2027]
-    note: Algorithms track
   - venue: IPDPS
+    url: https://www.ipdps.org/
     name: IEEE International Parallel and Distributed Processing Symposium
     years: [2024, 2025, 2027]
   - venue: ICPP
+    url: https://www.icpp-conf.org/
     name: International Conference on Parallel Processing
     years: [2027]
   - venue: ESA
+    url: https://algo-conference.org/esa/
     name: European Symposium on Algorithms
     years: [2025]
     note: Track B
   - venue: ALENEX
+    url: https://www.siam.org/conferences-events/siam-conferences/alenex27/
     name: SIAM Symposium on Algorithm Engineering and Experiments
     years: [2026, 2027]
   - venue: ACDA
+    url: https://www.siam.org/conferences-events/siam-conferences/acda25/
     name: SIAM Conference on Applied and Computational Discrete Algorithms
     years: [2025]
   - venue: WSDM
+    url: https://www.wsdm-conference.org/
     name: ACM International Conference on Web Search and Data Mining
     years: [2026]
     note: Demo track
   - venue: GrAPL
+    url: https://hpc.pnl.gov/grapl/
     name: Workshop on Graphs, Architectures, Programming, and Learning
     years: [2025, 2026]
 

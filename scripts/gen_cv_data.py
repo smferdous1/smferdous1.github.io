@@ -64,10 +64,13 @@ def entries_table(items: list) -> str:
 def venue_line(s: dict) -> str:
     years = ", ".join(str(y) for y in s["years"])
     label = "%s (%s)" % (s["name"], s["venue"]) if s.get("name") else s["venue"]
+    label = esc(label)
+    if s.get("url"):
+        label = r"\href{%s}{%s}" % (s["url"].replace("%", r"\%").replace("#", r"\#"), label)
     line = "%s %s" % (label, years)
     if s.get("note"):
-        line = "%s (%s)" % (line, s["note"])
-    return esc(line)
+        line = "%s (%s)" % (line, esc(s["note"]))
+    return line
 
 
 def service_tex(d: dict) -> str:
