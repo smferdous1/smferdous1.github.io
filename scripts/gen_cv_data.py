@@ -32,7 +32,11 @@ def md_to_tex(text: str) -> str:
     for m in re.finditer(r"\[([^\]]+)\]\(([^)]+)\)", text):
         out.append(esc(text[pos:m.start()]))
         label, url = m.group(1), m.group(2)
-        out.append(r"\href{%s}{%s}" % (url.replace("%", r"\%").replace("#", r"\#"), inline(label)))
+        label_tex = inline(label)
+        if "/" in label and " " not in label:
+            # URL-like link text: let LaTeX break the line after each slash
+            label_tex = label_tex.replace("/", "/\\allowbreak{}")
+        out.append(r"\href{%s}{%s}" % (url.replace("%", r"\%").replace("#", r"\#"), label_tex))
         pos = m.end()
     out.append(esc(text[pos:]))
     return inline("".join(out), escaped=True)
