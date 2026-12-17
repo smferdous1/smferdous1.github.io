@@ -1,6 +1,7 @@
 # Awards, fellowships, and news coverage. Single source for the lab page and the CV.
 #
-# text   Markdown: **bold**, *italic*, [label](url). Converted to LaTeX for the CV.
+# text   Markdown: **bold**, *italic*, [label](url). Converted to LaTeX for the CV
+#        by scripts/gen_cv_data.py, which the CV repo runs on each build and nightly.
 # year   year used for ordering; add start/end for a period
 # web    false keeps the item in the CV only (default true)
 # recipient  "Ferdous" renders "Ferdous receives the ..." on the website
