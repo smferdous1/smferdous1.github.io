@@ -2,14 +2,14 @@
 #
 # text   Markdown: **bold**, *italic*, [label](url). Converted to LaTeX for the CV
 #        by scripts/gen_cv_data.py, which the CV repo runs on each build and nightly.
-# year   year used for ordering; add start/end for a period
+# year   year used for ordering (newest first); for a period use the start year and add start/end
 # web    false keeps the item in the CV only (default true)
 # recipient  "Ferdous" renders "Ferdous receives the ..." on the website
 # pubkey citation key of the related paper; the website links it to the publication entry
 # coverage  list of {label, url} shown on the website as "Covered by ..."
 
 fellowships:
-  - year: 2025
+  - year: 2022
     start: 2022
     end: 2025
     recipient: Ferdous
