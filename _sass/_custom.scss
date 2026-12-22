@@ -370,3 +370,16 @@ table {
   color: #005035;
   text-decoration: none;
 }
+
+/* === Prose paragraphs: even right edge === */
+/* Top-level paragraphs on the home and lab pages (not notices, lists, or boxes). */
+.archive > p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+.archive > p strong,
+.archive > p a {
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
